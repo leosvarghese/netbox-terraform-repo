@@ -76,3 +76,9 @@ variable "addresses" {
   }))
   default = {}
 }
+
+variable "ip_address_custom_fields" {
+  description = "Additional values for custom fields already defined on IP addresses in the target NetBox."
+  type        = map(string)
+  default     = {}
+}

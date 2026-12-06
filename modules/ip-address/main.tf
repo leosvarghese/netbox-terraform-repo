@@ -9,7 +9,5 @@ resource "netbox_ip_address" "this" {
     var.metadata.cloud_tag,
     var.metadata.environment_tag,
   ])
-  custom_fields = var.metadata == null ? null : {
-    (var.metadata.source_field) = var.metadata.source_reference
-  }
+  custom_fields = length(var.custom_fields) == 0 ? null : var.custom_fields
 }

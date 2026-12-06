@@ -42,3 +42,37 @@ module "prefix" {
   tenant_id = module.tenant[0].id
 }
 
+module "ip_address_metadata" {
+  source = "./modules/ip-address-metadata"
+
+  tags = {
+    aws     = "AWS"
+    azure   = "AZURE"
+    nonprod = "NONPROD"
+    prod    = "PROD"
+  }
+}
+
+module "address" {
+  source   = "./modules/ip-address"
+  for_each = var.addresses
+
+  address   = each.value.address
+  dns_name  = each.value.dns_name
+  purpose   = each.value.purpose
+  tenant_id = module.tenant[0].id
+
+  metadata = each.value.metadata == null ? null : {
+    cloud_tag       = module.ip_address_metadata.tag_slugs[each.value.metadata.cloud_tag]
+    environment_tag = module.ip_address_metadata.tag_slugs[each.value.metadata.environment_tag]
+  }
+
+  # Include verified defaults for existing fields on the target instance.
+  custom_fields = merge(var.ip_address_custom_fields, each.value.metadata == null ? {} : {
+    (module.ip_address_metadata.source_field_name) = each.value.metadata.source_reference
+  })
+
+  # NetBox derives parent prefixes from address containment.
+  depends_on = [module.prefix]
+}
+

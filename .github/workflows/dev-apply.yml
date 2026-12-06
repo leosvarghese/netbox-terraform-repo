@@ -22,6 +22,7 @@ jobs:
     env:
       NETBOX_SERVER_URL: ${{ vars.NETBOX_SERVER_URL }}
       NETBOX_API_TOKEN: ${{ secrets.NETBOX_API_TOKEN }}
+      TF_VAR_ip_address_custom_fields: ${{ vars.NETBOX_IP_CUSTOM_FIELDS || '{}' }}
       TF_STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
       AWS_REGION: ${{ vars.AWS_REGION }}
     steps:

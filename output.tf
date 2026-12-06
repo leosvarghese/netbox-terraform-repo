@@ -17,3 +17,8 @@ output "prefix_ids" {
   value       = { for key, prefix in module.prefix : key => prefix.id }
 }
 
+output "address_ids" {
+  description = "NetBox IDs by IP address key."
+  value       = { for key, address in module.address : key => address.id }
+}
+

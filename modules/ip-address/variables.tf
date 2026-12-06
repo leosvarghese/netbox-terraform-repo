@@ -15,12 +15,16 @@ variable "tenant_id" {
 }
 
 variable "metadata" {
-  description = "Resolved NetBox tag slugs, custom field name, and inventory source reference."
+  description = "Resolved NetBox cloud and environment tag slugs."
   type = object({
-    cloud_tag        = string
-    environment_tag  = string
-    source_field     = string
-    source_reference = string
+    cloud_tag       = string
+    environment_tag = string
   })
   default = null
+}
+
+variable "custom_fields" {
+  description = "Custom field names and values to write on this IP address."
+  type        = map(string)
+  default     = {}
 }
